@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAQUINA DE TURING</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>MAQUINA DE TURING</h1>
+  </header>
+
+  <main class="layout">
+    <section class="panel configuracion">
+      <h2>Descripción formal</h2>
+      <input type="file" id="archivo" accept=".txt">
+      <textarea id="descripcion" spellcheck="false"></textarea>
+      <div class="botones">
+        <button id="cargar">Cargar</button>
+        <button id="ejemplo" class="secundario">Ejemplo</button>
+      </div>
+      <div id="estadoCarga" class="mensaje"></div>
+
+      <h2>Cinta</h2>
+      <input id="entrada" value="1011" spellcheck="false" title="Ejemplos: 1011 → 1100, 111 → 1000">
+      <div class="botones">
+        <button id="reiniciar">Reiniciar</button>
+        <button id="paso">Paso</button>
+        <button id="ejecutar">Ejecutar</button>
+        <button id="detener" class="secundario">Detener</button>
+      </div>
+    </section>
+
+    <section class="panel maquina">
+      <h2>Diagrama de la máquina</h2>
+      <div id="diagrama" class="diagrama"></div>
+
+      <div class="resumen">
+        <div><span>Estado</span><strong id="estadoActual">-</strong></div>
+        <div><span>Paso</span><strong id="numPaso">0</strong></div>
+        <div><span>Resultado</span><strong id="resultado">-</strong></div>
+      </div>
+
+      <h2>Cinta y cabezal</h2>
+      <div id="cinta" class="cinta"></div>
+
+      <h2>Pasos</h2>
+      <div class="tabla-wrap">
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>#</th><th>Est.</th><th>Lee</th>
+              <th>Esc.</th><th>Mov.</th><th>Nuevo</th><th>Cinta</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
