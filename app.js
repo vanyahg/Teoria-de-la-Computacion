@@ -1,6 +1,6 @@
 "use strict";
 
-/* Descripción formal de ejemplo (contenido de testMT.txt) */
+
 const DEFAULT_DESCRIPTION = `###Máquina de Turing para sumar 1 en binario###
 Q={q0,q1,q2}
 Σ={0,1}
@@ -95,7 +95,6 @@ function parseDescription(text) {
   return { titulo, Q, sigma, T, start, blank, finals, transiciones, reglas, cambiosSimbolo: [...cambiosSimbolo], warnings };
 }
 
-/* ---------- Simulador de una cinta determinista ---------- */
 
 function textoCinta(map, head, blank) {
   const indices = [...map.keys()];
@@ -201,7 +200,7 @@ function textoTransicion(t) {
   return `${t.read}→${t.write},${t.move}`;
 }
 
-/* Posiciones a lo largo de una arista para repartir varias etiquetas. */
+
 function valoresEtiqueta(n) {
   if (n <= 1) return [0.5];
   const separacion = Math.min(0.3, 0.6 / (n - 1));
@@ -262,7 +261,6 @@ function curvaConComba(a, b, nor, comba, radio) {
   };
 }
 
-/* Cuenta cuántos estados (distintos del origen y destino) atraviesa una curva. */
 function estadosQueToca(curva, nodos, radio, ignorar) {
   let cuenta = 0;
   for (let t = 0.12; t <= 0.88; t += 0.08) {
@@ -618,7 +616,6 @@ function dibujarDiagrama(maquina, estadoActual, reglaActiva, contenedor) {
     svg.appendChild(etiquetaSvg(etiqueta.rect.x, etiqueta.rect.y, etiqueta.texto, etiqueta.activa));
   }
 
-  /* Los estados van al final para que las flechas no tapen los círculos. */
   for (const nodo of nodos) {
     const p = nodo.pos;
     const esFinal = maquina.finals.includes(nodo.estado);
@@ -638,7 +635,6 @@ function dibujarDiagrama(maquina, estadoActual, reglaActiva, contenedor) {
   contenedor.appendChild(svg);
 }
 
-/* ---------- Interfaz gráfica ---------- */
 
 if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
@@ -792,7 +788,6 @@ if (typeof document !== "undefined") {
 
   cargarDescripcion(DEFAULT_DESCRIPTION);
 
-  // Modo demostración: ?auto=1 ejecuta la cinta completa al abrir la página
   if (new URLSearchParams(location.search).has("auto")) {
     setTimeout(() => ui.ejecutar.click(), 250);
   }
